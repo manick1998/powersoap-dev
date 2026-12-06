@@ -57,13 +57,19 @@ function gmdate_to_normal_datetime($date)
 }
 function email($email_id, $password, $distributor_name, $invoicepath, $dashboard_link)
 {
+   
     $mail = new PHPMailer;
     $mail->isSMTP();
     $mail->addAddress($email_id);
-    $mail->setFrom('support@powersoapapp.in', 'PowerSoaps');
-    $mail->Username = 'AKIAZJLC2MIPTRWPFQ5Q';
-    $mail->Password = 'BOvjyaJ2clBt/auQnnDwXHuzqz8mnymLt01BEWSNkHjH';
-    $mail->Host = 'email-smtp.ap-south-1.amazonaws.com';
+    // $mail->setFrom('support@powersoapapp.in', 'PowerSoaps');
+    // $mail->Username = 'AKIAZJLC2MIPTRWPFQ5Q';
+    // $mail->Password = 'BOvjyaJ2clBt/auQnnDwXHuzqz8mnymLt01BEWSNkHjH';
+    // $mail->Host = 'email-smtp.ap-south-1.amazonaws.com';
+    $mail->setFrom('otppowersoaps@gmail.com', 'PowerSoaps');
+    $mail->Username = 'otppowersoaps@gmail.com';
+    $mail->Password = 'hyxftdvmqldkqoxa'; // App Password (Spaces removed)  #Power@12345
+    $mail->Host = 'smtp.gmail.com';
+
     $mail->Subject = 'Password for Sign Up from Distributor Dashboard';
     //$mail->Body = $password;
     $mail->Body = 'Dear ' . $distributor_name . ',<br/><br/> Your Personal Login Details<br/> E-mail : ' . $email_id . '<br/> Password : ' . $password . '<br/>Dashboard link: ' . $dashboard_link . ' <br/><br/> Thank you,<br/> PowerSoaps';
@@ -72,10 +78,10 @@ function email($email_id, $password, $distributor_name, $invoicepath, $dashboard
     $mail->Port = 587;
     $mail->isHTML(true);
     if (!$mail->send()) {
-//         echo 'Mailer Error: ' . $mail->ErrorInfo;
+        // echo 'Mailer Error: ' . $mail->ErrorInfo;
         return false;
     } else {
-//         echo "success";
+        // echo "success";
         return true;
     }
 }

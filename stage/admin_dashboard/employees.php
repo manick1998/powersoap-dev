@@ -1855,7 +1855,7 @@ function data_fetch() {
                         swal("Distributor Credentials sent to mail and Phone number successfully!", {
                             icon: "success"
                         });
-                        location.reload();
+                        // location.reload();
                     } else {
                         swal(data.message);
                     }
