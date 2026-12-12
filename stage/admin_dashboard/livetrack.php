@@ -767,7 +767,10 @@ if ($cookie_admin_name == "") {
     // Map and tracker globals
     var map;
     var geocoder;
-    var api_path = "<?php echo $api_path; ?>";
+    var api_path1 = "<?php echo $api_path; ?>";
+   var api_path = 'https://powersoaps.online/stage/API_dashboard/version1.0';
+   
+    // var api_path = '';
     var allMarkers = [];
     var allPolylines = [];
     var allCircles = [];
@@ -1249,39 +1252,39 @@ if ($cookie_admin_name == "") {
 
                     clearMapMarkers();
 
-                    var data_name = {
-                        "type": "rep_name",
-                        "rep_token": rep_token
-                    };
-                    var json_data7 = JSON.stringify(data_name);
-                    $.ajax({
-                        type: "POST",
-                        dataType: "JSON",
-                        url: api_path + "/admin/latlang.php",
-                        data: json_data7,
-                    }).done(function(named_data) {
-                        if (named_data && Array.isArray(named_data.name_data1)) {
-                            var date_arr = [];
-                            named_data.name_data1.forEach(function(item) {
-                                date_arr.push(item.rep_name);
-                            });
-                            for (let index = 0; index < date_arr.length; index++) {
-                                const element12 = date_arr[index];
-                                repname(element12);
-                            }
-                        }
+                    // var data_name = {
+                    //     "type": "rep_name",
+                    //     "rep_token": rep_token
+                    // };
+                    // var json_data7 = JSON.stringify(data_name);
+                    // $.ajax({
+                    //     type: "POST",
+                    //     dataType: "JSON",
+                    //     url: api_path + "/admin/latlang.php",
+                    //     data: json_data7,
+                    // }).done(function(named_data) {
+                    //     if (named_data && Array.isArray(named_data.name_data1)) {
+                    //         var date_arr = [];
+                    //         named_data.name_data1.forEach(function(item) {
+                    //             date_arr.push(item.rep_name);
+                    //         });
+                    //         for (let index = 0; index < date_arr.length; index++) {
+                    //             const element12 = date_arr[index];
+                    //             repname(element12);
+                    //         }
+                    //     }
 
-                        function repname(element12) {
-                            var infowindow12 = new google.maps.InfoWindow({
-                                content: element12,
-                                ariaLabel: "Uluru",
-                            });
-                            infowindow12.open({
-                                anchor: marker,
-                                map: map,
-                            });
-                        }
-                    });
+                    //     function repname(element12) {
+                    //         var infowindow12 = new google.maps.InfoWindow({
+                    //             content: element12,
+                    //             ariaLabel: "Uluru",
+                    //         });
+                    //         infowindow12.open({
+                    //             anchor: marker,
+                    //             map: map,
+                    //         });
+                    //     }
+                    // });
 
                     // Fetching shops latlangs
                     var data1 = {
