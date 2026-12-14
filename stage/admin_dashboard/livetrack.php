@@ -1587,7 +1587,7 @@ if ($cookie_admin_name == "") {
     }
 
     // ================= individual state data switcher
-    $(".sidebar-menu").on("click", "#state_click", function() {
+    $(".sidebar-menu").on("click", ".greenline1", function() {
         var option = {
             zoom: 6,
             center: { lat: 13.768015, lng: 77.707550 }
