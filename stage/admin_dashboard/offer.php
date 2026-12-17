@@ -68,7 +68,7 @@
                     </div>
                 </div>
             </div>
-            <div class="table-box">
+            <div class="table-box" id="tableContainer">
                 <table class="custom-table" id="table_data">
                     <thead>
                         <tr>
@@ -240,7 +240,7 @@
         //$('.dataTables_length').css("display","none");
     });
     function add_offer(){
-        alert(offer_token);
+        
         var offer_name      = $("#offer_name").val();
         var val1            = value_check('offer_name',offer_name,'text_box');
         var offer_state     =$("#offer_state").val();
@@ -280,7 +280,8 @@
                 $(".se-pre-con").hide();
                 if(data.code=="201"){
                     swal(data.message, {icon: "success",}).then((value) => {
-                        location.reload();
+                       location.reload();
+                        //  $('#tableContainer').load(location.href + ' #table_data');
                     });
                 }else{
                     $('#add_offer_button').prop('disabled', false);

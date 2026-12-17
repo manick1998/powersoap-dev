@@ -22,6 +22,7 @@ if(is_array($_FILES)) {
 //                            $inventory->productCode=addslashes($data[0]);
 //                            $stmt=$inventory->addProductCheck();
 //                            $checkCount = $stmt->rowCount();
+                                // echo $data[8];
                             $inventory->productTypeName    = addslashes($data[8]);
                             $inventory->productType        = $inventory->getProductTypeToken();
                             if($inventory->productType != '0' && $inventory->productType != ''){
@@ -55,12 +56,14 @@ if(is_array($_FILES)) {
                 $row++;
             }
             fclose($handle);
+        //     echo count($array);
+        //    echo '-',count($arrayExists);
             if(count($array)==count($arrayExists)){
                 $obj->code    = 503;
                 if(count($arrayExists)==1){
-                    $obj->message = implode(",",$arrayExists)." this Product Division are not matching. We can't upload this product";
+                    $obj->message = implode(",",$arrayExists)." this Product Division are not matching. We can't upload this product1";
                 }else{
-                    $obj->message = implode(",",$arrayExists)." these Product Divisions are not matching. We can't upload these products";
+                    $obj->message = implode(",",$arrayExists)." these Product Divisions are not matching. We can't upload these products2";
                 }
             }else{
                 $obj->code     = 201;
