@@ -38,9 +38,6 @@ if ($cookie_admin_name == "") {
                 display: table;
                 overflow-x: auto;
             }
-            .swal2-show{
-                display: none;
-            }
         </style>
     </head>
 
@@ -205,11 +202,6 @@ if ($cookie_admin_name == "") {
         <script src="js/sidebar.js<?php echo $js_cache_string; ?>"></script>
         <script src="js/sweetalert.min.js<?php echo $js_cache_string; ?>"></script>
         <script src="js/function.js<?php echo $js_cache_string; ?>"></script>
-         <script src="https://jsdelivr.net"></script>
-         <!-- 1. Load jQuery Library first -->
-        <script src="https://jquery.com"></script>
-        <!-- 2. Load SweetAlert2 Library second -->
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script>
             var verfication_code = "<?php echo $verification_code; ?>";
             var api_path = "<?php echo $api_path; ?>";
@@ -243,7 +235,7 @@ if ($cookie_admin_name == "") {
                         'url': api_path + "/admin/divisionDetails.php?v_id=" + verfication_code
                     },
                     "order": [
-                        [0, "DESC"]
+                        [0, "ASC"]
                     ],
                     'columns': [{
                             data: 'division_token'
@@ -258,8 +250,7 @@ if ($cookie_admin_name == "") {
                             data: 'product_list',
                             render: function(data, type, row) {
                                 if (data) {
-                                     return '<a class="view_products a_button" style="cursor:pointer; color:#00b9f5">View Products</a>';
-
+                                    return '<a class="view_products a_button" style="cursor:pointer; color:#00b9f5">View Products</a>';
                                 } else {
                                     return '-';
                                 }
@@ -475,109 +466,6 @@ if ($cookie_admin_name == "") {
                 //            swal("Please select a csv file!");
                 //        }
             }
-        $(document).ready(function(){
-           const style = localStorage.getItem('style_data');
-            console.log(style);
-           
-        let value = {
-            type : 'stock_in_hand_alert'
-        }
-        let data = JSON.stringify(value);
-        if(style == 'show'){
-         $.ajax({
-                type: "POST",
-                dataType: "json",
-                url : api_path+"/admin/stock_in_hand_alert.php",
-                data: data,// Converts JS object to JSON string for php://input
-                success: function(response) {
-                // 1. Check if the server returned a success status code
-                    if (response.status_code === 200 && response.data1.length > 0) {
-                        
-                        let flaggedProducts = [];
-
-                        // 2. Scan items to check if any item triggers the condition
-                        response.data1.forEach(function(item, index) {
-                            if (item.stock_in_hand < 1000) {
-                                // Save as an object so you can access .name and .stock inside the table loop
-                                flaggedProducts.push({
-                                    name: item.stock_name || "Unknown Product",
-                                    stock: item.stock_in_hand
-                                });
-                            }
-                        });
-
-                        // 3. Show exactly ONE alert if any products were flagged
-                        if (flaggedProducts.length > 0) {
-                            
-                            // Build the table layout inside the check block
-                            let tableHtml = `
-                                <div style="max-height: 250px; overflow-y: auto; margin-top: 15px;">
-                                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
-                                        <thead>
-                                            <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6;">
-                                                <th style="padding: 10px; font-weight: 600;">Product Name</th>
-                                                <th style="padding: 10px; font-weight: 600; text-align: right;">Stock in Hand</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                            `;
-
-                            // Loop and safely append each object property
-                            flaggedProducts.forEach(function(product) {
-                                tableHtml += `
-                                    <tr style="border-bottom: 1px solid #dee2e6;">
-                                        <td style="padding: 10px; color: #495057;">${product.name}</td>
-                                        <td style="padding: 10px; color: #dc3545; font-weight: bold; text-align: right;">${product.stock}</td>
-                                    </tr>
-                                `;
-                            });
-
-                            tableHtml += `
-                                        </tbody>
-                                    </table>
-                                </div>
-                            `;
-
-                            // Changed from swal() to Swal.fire() to support HTML
-                            Swal.fire({
-                                title: "Stock Alert!",
-                                html: tableHtml, 
-                                icon: "warning",
-                                confirmButtonText: "Ok",
-                                confirmButtonColor: "#3085d6",
-                                width: "500px"
-                            });
-
-                            localStorage.clear();
-                        }
-                        
-                    } else {
-                        // Handles 400/404 statuses returned from your PHP structure
-                        Swal.fire({
-                            title: "Error!",
-                            text: response.message || "An unexpected error occurred.",
-                            icon: "error",
-                            confirmButtonText: "Ok",
-                            confirmButtonColor: "#dc3545"
-                        });
-                    }
-                }, // <--- ✅ ADDED THIS MISSING COMMA TO SEPARATE THE AJAX PROPERTIES
-
-                error: function(xhr, status, error) {
-                    // Handles hard network failures or crash bugs
-                    Swal.fire({ // ✅ UPDATED TO SWAL.FIRE FOR CONSISTENCY
-                        title: "Connection Error!",
-                        text: "Could not reach the server.",
-                        icon: "error",
-                        confirmButtonText: "Ok",
-                        confirmButtonColor: "#dc3545"
-                    });
-                }
-            });
-                    
-                }
-        });
-
         </script>
     </body>
 
