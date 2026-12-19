@@ -343,7 +343,7 @@ class StockOrder
                     // echo 'check - 2';
                     // echo $row['product_category_token'] ;
                     // echo $row['product_for_state'];
-                    if ($row['product_for_state'] == 'TN') {
+                    // if ($row['product_for_state'] == 'TN') {
                         //  echo 'check - 3';
                     $obj->item_code = $row['item_code'];
                     $obj->product_token = $row['product_token'];
@@ -357,7 +357,7 @@ class StockOrder
                     $obj->scheme_name = $row['scheme_name'] == null ? '' : $row['scheme_name'];
                     $obj->limit_box = $row['limit_box'];
                         
-                    }
+                    // }
                 }
             }else{
                 if ($row['product_token'] == 81293702) {
@@ -385,13 +385,9 @@ class StockOrder
                     $obj->total_cost = $row['total_cost'];
                     $obj->mfs = $row['mfs'] == '' ? '0' : $row['mfs'];
                     $obj->scheme_name = $row['scheme_name'] == null ? '' : $row['scheme_name'];
-                    $obj->limit_box = $row['limit_box'];
-                    }
-                    
-                
-                
+                    $obj->limit_box = $row['limit_box']; 
             }
-            
+            }
             array_push($array, $obj);
         }
         return $array;
