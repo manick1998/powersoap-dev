@@ -539,7 +539,8 @@ class Order
         `orders`.`delivered_on`,
         `orders`.`is_slaes_rep_admin`,
         `orders`.`sales_rep_token`,
-        `orders`.`billing_amount`
+        `orders`.`billing_amount`,
+        `orders`.`invoice_name`
         FROM
         `orders`
         INNER JOIN `shop_mapping` ON `shop_mapping`.`token` = `orders`.`shop_token`
@@ -788,6 +789,38 @@ class Order
         }
         return $data;
     }
+    function tool_tip(){
+        $query = "SELECT
+            employees.mobile_number,
+            employees__state.state_name,
+            region.region_name,
+            area.area_name,
+            employees.address
+        FROM
+            employees
+            INNER JOIN employees__state ON employees__state.state_token = employees.state_id
+            INNER JOIN region ON region.`token` = employees.region_id
+            INNER JOIN area ON area.area_token = employees.area_token
+        WHERE
+            employees.`token` = ?";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(1, $this->emp_token);
+        $stmt->execute();
+        return $stmt;
+    }
+    function tool_tip_read($stmt){
+        $array=[];
+        while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
+            $obj = new stdClass;
+            $obj->mobile_number    = $row['mobile_number'];
+            $obj->state_name    = $row['state_name'];
+            $obj->region_name    = $row['region_name'];
+            $obj->area_name    = $row['area_name'];
+            $obj->address    = $row['address'];
+            array_push($array, $obj);
+        }
+        return $array;
+    }
     function serverReadDistributorOrder($stmt)
     {
         $data = array();
@@ -826,38 +859,6 @@ class Order
             );
         }
         return $data;
-    }
-    function tool_tip(){
-        $query = "SELECT
-            employees.mobile_number,
-            employees__state.state_name,
-            region.region_name,
-            area.area_name,
-            employees.address
-        FROM
-            employees
-            INNER JOIN employees__state ON employees__state.state_token = employees.state_id
-            INNER JOIN region ON region.`token` = employees.region_id
-            INNER JOIN area ON area.area_token = employees.area_token
-        WHERE
-            employees.`token` = ?";
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(1, $this->emp_token);
-        $stmt->execute();
-        return $stmt;
-    }
-    function tool_tip_read($stmt){
-        $array=[];
-        while($row = $stmt->fetch(PDO::FETCH_ASSOC)){
-            $obj = new stdClass;
-            $obj->mobile_number    = $row['mobile_number'];
-            $obj->state_name    = $row['state_name'];
-            $obj->region_name    = $row['region_name'];
-            $obj->area_name    = $row['area_name'];
-            $obj->address    = $row['address'];
-            array_push($array, $obj);
-        }
-        return $array;
     }
     function readOrderDist($stmt)
     {
@@ -1067,7 +1068,7 @@ class Order
         $array = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             $obj = new stdClass;
-            $obj->pro_image = $row['pro_image'];
+             $obj->pro_image = $row['pro_image'];
              $obj->div_token = $row['div_token'];
             $obj->product_token = $row['product_token'];
             $obj->item_code     = $row['item_code'];
@@ -2705,17 +2706,19 @@ class Order
                 $distributor_name = $row["distributor_name"];
             }
             $data[] = array(
-                "order_token" => $row['token'],
-                "order_number" => '<a class="view_link" >' . $row['order_number'] . '</a>',
-                "distributor_name" => $distributor_name,
-                "date_time" => nl2br(date("d/m/Y \n h:i A", strtotime($row['date_time']))),
-                "shop_name" => $row['shop_name'],
-                "sales_man" => $sales_rep,
-                "items" => $row['items'],
-                "delivery" => $delivery,
-                "delivered_on" => $delivered_on,
-                "billing_amount" => $row['billing_amount']
-            );
+    "order_token"      => $row['token'],
+    "order_number"     => '<a class="view_link">' . $row['order_number'] . '</a>',
+    "distributor_name" => $distributor_name,
+    "date_time"        => nl2br(date("d/m/Y \n h:i A", strtotime($row['date_time']))),
+    "shop_name"        => $row['shop_name'],
+    "sales_man"        => $sales_rep,
+    "items"            => $row['items'],
+    "delivery"         => $delivery,
+    "delivered_on"     => $delivered_on,
+    "billing_amount"   => $row['billing_amount'],
+    "invoice_name"   => '<a href="../invoice_pdf/' . $row['invoice_name'] . '" target="_blank">Order Invoice</a>'
+    
+);
         }
         return $data;
     }

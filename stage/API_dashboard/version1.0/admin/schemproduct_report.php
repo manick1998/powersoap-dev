@@ -15,7 +15,8 @@ $input_data = json_decode(file_get_contents("php://input"));
 $obj = new stdClass;
 if($input_data->type == "all" || $input_data->type == "datefilter"){ 
    if ($input_data->type == "datefilter") {
-      $date_fillter = "AND date(sold_boxs.date_time) BETWEEN '$input_data->fromDate' AND '$input_data->toDate'";
+      // $date_fillter = "AND date(sold_boxs.date_time) BETWEEN '$input_data->fromDate' AND '$input_data->toDate'";
+      $date_fillter = "AND date(oi.date_time) BETWEEN '$input_data->fromDate' AND '$input_data->toDate'";
    }else{
       $date_fillter = "";
    }  

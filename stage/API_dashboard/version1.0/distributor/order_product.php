@@ -17,8 +17,7 @@ $distributor_token = $input_data->distributor_token;
 $state_id_res = mysqli_query($link, "SELECT state_id from employees WHERE token='$distributor_token'");
 $row22 = mysqli_fetch_assoc($state_id_res);
 $state = $row22 ? $row22['state_id'] : '';
-// print_r($link);
-// exit;
+
 function token_generate_order($table_name, $column_name)
 {
     $random = rand(10000000, 99999999);
@@ -111,10 +110,8 @@ $array = $input_data->order_array;
 
 $productsArray = [];
 foreach ($array as $value) {
-    // echo $value->product_token.'-';
     if (!empty($value->product_token)) {
-        // array_push($productsArray, "'" . mysqli_real_escape_string($link, $value->product_token) . "'");
-        array_push($productsArray,$value->product_token);
+        array_push($productsArray, "'" . mysqli_real_escape_string($link, $value->product_token) . "'");
     }
 }
 
@@ -125,23 +122,6 @@ if (empty($productsArray)) {
 
 $productQuery = implode(",", $productsArray);
 $finalArray = [];
-
-// $result = mysqli_query($link, "SELECT `products__category`.`token` AS `division_token`,
-//     `products__category`.`name` AS `division_name`,
-//     GROUP_CONCAT( CONCAT(
-//         `products`.`name`,'&&&&',
-//         `products`.`token`,'&&&&',
-//         `products`.`mrp`,'&&&&',
-//         `products`.`total_cost`,'&&&&',
-//         `products`.`piece_count`,'&&&&',
-//         `products`.`item_code`,'&&&&',
-//         `products`.`batch_number`,'&&&&',
-//         `products`.`gst`
-//     ), '****') AS `product_details`
-//     FROM `products__category`
-//     INNER JOIN `products` ON `products`.`category_token`=`products__category`.`token`
-//     WHERE `products`.`token` IN ($productQuery)
-//      GROUP BY `products__category`.`token`");
 
 $result = mysqli_query($link, "SELECT `products__category`.`token` AS `division_token`,
     `products__category`.`name` AS `division_name`,
@@ -158,21 +138,20 @@ $result = mysqli_query($link, "SELECT `products__category`.`token` AS `division_
     FROM `products__category`
     INNER JOIN `products` ON `products`.`category_token`=`products__category`.`token`
     WHERE `products`.`token` IN ($productQuery)
-     GROUP BY `products__category`.`token`");
+    GROUP BY `products__category`.`token`");
 $gst_total_amount = 0;
 $basicRate_total = 0;
 $total_final_amount = 0;
 $slno = 0;
 $item_count_total = 0;
-$total_amount_check = 0;
+
 $order_insert = mysqli_query($link, "INSERT INTO `orders`(`token`, `order_number`, `date_time`, `order_type`, `shop_token`, `employee_token`, `delivery`) VALUES ('$order_id','$order_number','$indiaDateTime','Distributor Order','0','$distributor_token','Pending')");
-// $div_arr = [];
+ 
 while ($row = mysqli_fetch_array($result)) {
     $division_token = $row['division_token'];
-    // array_push($div_arr,$division_token);
-    // echo $division_token.'-';
+    // echo '$division_token - '.$division_token;
     $product_string = rtrim($row["product_details"], '****');
-    // echo '$product_string - '.$product_string;
+    // echo '-$product_string - '.$product_string;
     $product_details = explode("****,", $product_string);
     // echo '$product_details - '.$product_details;
    $details = [];
@@ -182,7 +161,6 @@ while ($row = mysqli_fetch_array($result)) {
         $prod_data = explode("&&&&", $productData);
         
         $pToken = $prod_data[1];
-        // echo 'prod_data - '.$prod_data;
         $quantity1 = 0;
 
         foreach ($array as $value) {
@@ -192,24 +170,25 @@ while ($row = mysqli_fetch_array($result)) {
                 break;
             }
         }
+       
         if ($quantity1 <= 0) continue;
+
         $cost = (float)$prod_data[3];
+        
         $pieces = (float)$prod_data[4];
+       
         $amount = $quantity1 * $cost * $pieces;
         //  echo($amount.'-');
         $total_amount += $amount;
-        // $total_amount_check += $amount;
-        // echo 'Total Amount: ' . $total_amount . '<br>';
-        // echo 'Total Amount Check: ' . $total_amount_check . '<br>';
-        // echo $prod_data[1].'-';
+        // echo($total_amount.'-');
         $obj2 = new stdClass();
         $obj2->product_name = $prod_data[0];
         $obj2->product_token = $prod_data[1];
         $obj2->product_mrp = $prod_data[2];
         $obj2->product_total_cost = $cost;
         $obj2->piece_count = $pieces;
-        $obj2->item_code = $prod_data[5];   
-        $obj2->batch_number = $prod_data[6];
+        $obj2->item_code = $prod_data[5];
+        // $obj2->batch_number = $prod_data[6];
         $obj2->quantity = $quantity1;
         $obj2->discount_percent = 0;
         $obj2->discount_amount = 0;
@@ -219,91 +198,6 @@ while ($row = mysqli_fetch_array($result)) {
         array_push($details, $obj2);
     }
 
-// ============================= new code 
-// $result = mysqli_query($link, "SELECT `products__category`.`token` AS `division_token`,
-//     `products__category`.`name` AS `division_name`,
-//     GROUP_CONCAT( CONCAT(
-//         `products`.`name`,'&&&&',
-//         `products`.`token`,'&&&&',
-//         `products`.`mrp`,'&&&&',
-//         `products`.`total_cost`,'&&&&',
-//         `products`.`piece_count`,'&&&&',
-//         `products`.`item_code`,'&&&&',
-//         `products`.`batch_number`,'&&&&',
-//         IFNULL(`products`.`gst`, '18')
-//     ) SEPARATOR '****') AS `product_details`
-//     FROM `products__category`
-//     INNER JOIN `products` ON `products`.`category_token`=`products__category`.`token`
-//     WHERE `products`.`token` IN ($productQuery)
-//     GROUP BY `products__category`.`token`");
-
-// $gst_total_amount = 0;
-// $basicRate_total = 0;
-// $total_final_amount = 0;
-// $slno = 0;
-// $item_count_total = 0;
-// $total_amount_check = 0;
-
-// $output_data = []; 
-
-// while ($row = mysqli_fetch_array($result)) {
-//    $division_token =$row['division_token'];
-//    echo $division_token.'-';
-//    $product_string =$row["product_details"];
-    
-//     // Split cleanly by '****' since commas are handled by MySQL's SEPARATOR custom modifier
-//    $product_details = explode("****", $product_string);
-//    $details = [];
-//    $total_amount = 0;
-
-//     foreach ($product_details as $productData) {
-//         if (empty($productData)) continue; 
-
-//        $prod_data = explode("&&&&", $productData);
-//        print_r($prod_data);
-        
-//         // Ensure data is fully formed before index extraction
-//         if (count($prod_data) < 8) continue; 
-
-//         $pToken =$prod_data[1];$quantity1 = 0;
-
-//         // FIXED: Added missing '$' signs to array variables
-//         foreach ($array as $value) {
-//             if ($value->product_token ==$pToken) {
-//                 $quantity1 = (float)$value->quantity;
-//                 break;
-//             }
-//         }
-        
-//         if ($quantity1 <= 0) continue;
-
-//         $cost = (float)$prod_data[3];
-//         $pieces = (float)$prod_data[4];
-//         $amount = $quantity1 * $cost * $pieces;
-        
-//        $total_amount +=$amount;
-//        $total_amount_check +=$amount; 
-//         // echo $prod_data[1].'-';
-//         $obj2 = new stdClass();
-//         $obj2->product_name       =$prod_data[0];
-//         $obj2->product_token      =$prod_data[1];
-//         $obj2->product_mrp        =$prod_data[2];
-//         $obj2->product_total_cost =$cost;
-//         $obj2->piece_count        =$pieces;
-//         $obj2->item_code          =$prod_data[5];   
-//         $obj2->batch_number       =$prod_data[6];
-//         $obj2->quantity = $quantity1;
-//         $obj2->discount_percent   = 0;
-//         $obj2->discount_amount    = 0;
-//         $obj2->amount             = number_format($amount, 2, '.', '');
-//         $obj2->final_amount        = number_format($amount, 2, '.', '');
-//         $obj2->gst_rate           = ($prod_data[7] !== '') ? (float) $prod_data[7] : 18;
-//         array_push($details, $obj2);
-//     }
-
-
-
-        // echo 'Total Amount Check: ' . $total_amount_check . '<br>';
     $resultOffer = mysqli_query($link, "SELECT `admin_offers`.`token`,
         `admin_offers`.`offer_percentage`,
         `admin_offers`.`offer_name`
@@ -330,7 +224,6 @@ while ($row = mysqli_fetch_array($result)) {
     $units = 'Box';
 
     foreach ($details as $value) {
-        // echo $value->product_token.'-';
         $item_count_total++;
         $product_discount_amount = $value->amount * $offer_percentage / 100;
         $product_final_amount = number_format($value->amount - $product_discount_amount, 2, '.', '');
@@ -361,6 +254,8 @@ while ($row = mysqli_fetch_array($result)) {
 
         // Clean 19-Column matching Insert
         $orderproduct_array[] = "('$order_id','$value->product_token','$value->product_total_cost','$value->piece_count','$gst_amount','$value->quantity','0','$offer_token','$value->discount_percent','$product_discount_amount','$product_final_amount','$units','0','0','0','0','0','$item_gst_rate','$indiaDateTime')";
+        // print_r($orderproduct_array);
+        // exit();
         $is_offer_product = mysqli_query($link, "SELECT `token`, `product_token`, `limit_box`, `free_box`, `free_product` FROM `products__scheme` WHERE `product_token`='$value->product_token' AND `is_scheme`='1' AND `limit_box` > 0 ORDER BY `limit_box` DESC");
 
         if (mysqli_num_rows($is_offer_product) > 0) {

@@ -189,6 +189,8 @@ if ($units == 'Box') {
 $order_free_product = mysqli_query($link, "INSERT INTO `orders__items`(`order_token`, `product_token`, `price_per_unit`, `piece_count`, `misc_price`, `quantity`, `return_qty`, `offer_token`, `offer_percentage`, `offer_amount`, `units`, `is_free`, `is_discount_enable`,`discount_value`, `product_dis_price`, `product_price`, `gst_percent`, `date_time`) VALUES" . implode(", ", $orderproduct_array));
 $stort_time = strtotime(date("Y-m-d H:i:s"));
 $stort_time = strtotime($indiaDateTime);
+// echo $order_id;
+// echo '-',$stort_time;
 $fileName   = "invoice_" . $order_id . $stort_time . ".pdf";
 $update_order = mysqli_query($link, "UPDATE `orders` SET `items`='$items',`billing_amount`='$total',`outstanding_amount`='$total',`gst`='$gst_total_amount',`invoice_name`='$fileName' WHERE `token`='$order_id'");
 $outstanding_value = mysqli_query($link, "SELECT `shop`.`name`, 

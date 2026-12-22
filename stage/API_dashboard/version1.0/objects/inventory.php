@@ -939,7 +939,7 @@ class Inventory
     {
         $query = "SELECT `token`,`name` FROM `products__category`
         WHERE `delete_status`='1'
-        ORDER BY `products__category`.`id` DESC";
+        ORDER BY `products__category`.`name` ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

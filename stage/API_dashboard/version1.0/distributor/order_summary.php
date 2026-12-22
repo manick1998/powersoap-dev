@@ -13,8 +13,10 @@ $input_data = json_decode(file_get_contents("php://input"));
         array_push($productsArray, $value->product_token);
     }
     $productQuery = implode(",",$productsArray);
+    // echo  $productQuery;
     $result = mysqli_query($link, "SELECT `products__category`.`token` AS `division_token`,
     `products__category`.`name` AS `division_name`,
+    `products`.`token` AS `product_token`,
     GROUP_CONCAT(	CONCAT(
         `products`.`name`,'&&&&',
         `products`.`token`,'&&&&',
@@ -37,6 +39,7 @@ $input_data = json_decode(file_get_contents("php://input"));
         $total_amount = 0;
         foreach($product_details as $productData){
             $prod_data = explode("&&&&",$productData);
+            // print_r($prod_data);
             foreach($array as $value){
                 if($value->product_token==$prod_data[1]){
                     $quantity  = $value->quantity;
@@ -46,6 +49,7 @@ $input_data = json_decode(file_get_contents("php://input"));
             $box_price     =$prod_data[3]*$prod_data[4];
             //$final=$amount+$amount;
             $obj2 = new stdClass();
+            // $obj2->product_token = $prod_data[];
             $obj2->product_name      = $prod_data[0];
             $obj2->product_total_cost= $prod_data[3];
             $obj2->piece_count       = $prod_data[4];
@@ -57,6 +61,7 @@ $input_data = json_decode(file_get_contents("php://input"));
         }
         //echo json_encode($total);
     }
+    // echo count($details);
 $obj = new stdClass();
 if($obj->status_code = "200"){
 $obj->header = "Success";

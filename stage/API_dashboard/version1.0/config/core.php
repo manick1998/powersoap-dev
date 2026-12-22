@@ -8,6 +8,8 @@ $indiaDateTime = date("Y-m-d H:i:s");
 $indiaDate = date("Y-m-d");
 $userImageUrl = 'https://d15oaddy33hwjt.cloudfront.net/userImage/';
 $verification_code = "9QQ9XK3DdF";
+// use PHPMailer\PHPMailer\PHPMailer;
+// use PHPMailer\PHPMailer\Exception;
 require_once dirname(__FILE__) . '/../../../database_credentials.php';
 
 $invoicepath = APP_FOLDER_PATH;
@@ -19,6 +21,7 @@ $dashboard_link = APP_ROOT_URL;
 $link = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 mysqli_set_charset($link, "utf8");
 $cookie_token = $_COOKIE["token_admin_dashboard_development"];
+mysqli_query($link, "SET SESSION group_concat_max_len = 100000000");
 $result = mysqli_query($link, "SELECT
 count(token) AS counts,
 `id`,
@@ -57,7 +60,6 @@ function gmdate_to_normal_datetime($date)
 }
 function email($email_id, $password, $distributor_name, $invoicepath, $dashboard_link)
 {
-   
     $mail = new PHPMailer;
     $mail->isSMTP();
     $mail->addAddress($email_id);
@@ -65,11 +67,12 @@ function email($email_id, $password, $distributor_name, $invoicepath, $dashboard
     // $mail->Username = 'AKIAZJLC2MIPTRWPFQ5Q';
     // $mail->Password = 'BOvjyaJ2clBt/auQnnDwXHuzqz8mnymLt01BEWSNkHjH';
     // $mail->Host = 'email-smtp.ap-south-1.amazonaws.com';
+
     $mail->setFrom('otppowersoaps@gmail.com', 'PowerSoaps');
     $mail->Username = 'otppowersoaps@gmail.com';
     $mail->Password = 'hyxftdvmqldkqoxa'; // App Password (Spaces removed)  #Power@12345
     $mail->Host = 'smtp.gmail.com';
-
+    
     $mail->Subject = 'Password for Sign Up from Distributor Dashboard';
     //$mail->Body = $password;
     $mail->Body = 'Dear ' . $distributor_name . ',<br/><br/> Your Personal Login Details<br/> E-mail : ' . $email_id . '<br/> Password : ' . $password . '<br/>Dashboard link: ' . $dashboard_link . ' <br/><br/> Thank you,<br/> PowerSoaps';
@@ -78,15 +81,16 @@ function email($email_id, $password, $distributor_name, $invoicepath, $dashboard
     $mail->Port = 587;
     $mail->isHTML(true);
     if (!$mail->send()) {
-        // echo 'Mailer Error: ' . $mail->ErrorInfo;
+//         echo 'Mailer Error: ' . $mail->ErrorInfo;
         return false;
     } else {
-        // echo "success";
+//         echo "success";
         return true;
     }
 }
 function emailSend($email_id, $password, $distributor_name)
 {
+    
     $mail = new PHPMailer;
     $mail->isSMTP();
     $mail->addAddress($email_id);

@@ -34,6 +34,7 @@ $db = $database->getConnection();
                     $division = $inventory->readProductAll($stmt);
                 }else{
                     $inventory->divisionToken = $inputData->divisionToken;
+                    $stmt = $inventory->selectDivision_for_distributorPurchaseReport();
                     $stmt = $inventory->selectDivision();
                     $division = $inventory->fetchDivision($stmt);
                 }

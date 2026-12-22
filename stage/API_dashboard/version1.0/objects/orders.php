@@ -853,7 +853,6 @@ class OrderList
     function singleOrderItemDetail()
     {
         $query = "SELECT 
-        `products`.`image` AS `pro_image`,
         `products`.`item_code` AS `item_code`,
         `products`.`name` AS `item_name`,
         `orders__items`.`quantity`,
@@ -878,8 +877,6 @@ class OrderList
         $array = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             $obj = new stdClass;
-           
-            $obj->pro_image = $row['pro_image'];
             $obj->product_token = $row['product_token'];
             $obj->item_code     = $row['item_code'];
             $obj->item_name     = $row['item_name'];
@@ -900,7 +897,6 @@ class OrderList
             }
             array_push($array, $obj);
         }
-        
         return $array;
     }
     function orderHistoryCheckCount()
@@ -2119,17 +2115,36 @@ class OrderList
         }
         return $discount;
     }
+    public function delete_order()
+{
+    try {
+        $this->conn->beginTransaction();
 
-    function delete_order(){
-        $query = "DELETE orders, orders__items
-                  FROM orders
-                  INNER JOIN orders__items
-                  ON orders.token = orders__items.order_token
-                  WHERE orders__items.order_token = ?";
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(1, $this->order_token);
-       
-        $stmt->execute();
-        return $stmt;
+        // Step 1: Delete child records
+        $query1 = "DELETE FROM orders__items WHERE order_token = ?";
+        $stmt1 = $this->conn->prepare($query1);
+        $stmt1->execute([$this->order_token]);
+
+        // Step 2: Delete parent record
+        $query2 = "DELETE FROM orders WHERE token = ?";
+        $stmt2 = $this->conn->prepare($query2);
+        $stmt2->execute([$this->order_token]);
+
+        $deleted = $stmt2->rowCount();
+
+        $this->conn->commit();
+
+        return $deleted;
+
+    } catch (PDOException $e) {
+
+        if ($this->conn->inTransaction()) {
+            $this->conn->rollBack();
+        }
+
+        error_log($e->getMessage());
+
+        return false;
     }
+}
 }

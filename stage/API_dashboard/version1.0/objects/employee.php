@@ -722,7 +722,6 @@ class Employee
     }
     function addEmployee($indiaDateTime)
     {
-        
         $this->name = htmlspecialchars(strip_tags($this->name));
         $query = "INSERT INTO `employees` 
         SET `token`=:token,
@@ -731,8 +730,7 @@ class Employee
         `employees_code`=:code,
         `email_id`=:email,
         `password`=:password,
-        -- support_password='6a8eabb9447e2fd817035c282e2275d4fa21f91409dd4726eb071d35e645418192feb3b5f0c60ff836345481bcf3739e3c728e91bd97aa191f92c148be4becae',
-        `support_password`= :decrypt_pass,
+        `support_password`='6a8eabb9447e2fd817035c282e2275d4fa21f91409dd4726eb071d35e645418192feb3b5f0c60ff836345481bcf3739e3c728e91bd97aa191f92c148be4becae',
         `deparment_token`=:department,
         `admin_distributor_token`='',
         `region_id`=:employee_region,
@@ -757,7 +755,6 @@ class Employee
         $stmt->bindParam('code', $this->code);
         $stmt->bindParam('email', $this->emaiId);
         $stmt->bindParam('password', $this->password);
-        $stmt->bindParam('decrypt_pass', $this->decrypt_pass);
         $stmt->bindParam('department', $this->department);
         $stmt->bindParam('employee_region', $this->employee_region);
         $stmt->bindParam('mobile', $this->mobileNumber);
@@ -771,7 +768,6 @@ class Employee
         $stmt->bindParam('image', $this->image);
         $stmt->bindParam('license_number', $this->licenseNumber);
         $stmt->execute();
-        // $stmt->debugDumpParams();
         return $stmt;
     }
     function addEmployee_log($indiaDateTime)
@@ -1505,7 +1501,6 @@ class Employee
         `employees`.`date_time`,
         `employees`.`deparment_token`,
         `employees`.`block_status`,
-        `employees`.`employee_image`,
         `employees`.`resignation_date`
         FROM
         `employees`
@@ -1534,7 +1529,6 @@ class Employee
             $obj = new stdClass;
             $obj->employee_token = $row1['token'];
             $obj->employee_name = $row1['name'];
-            $obj->employee_image = $row1['employee_image'];
             $obj->state_name = $row1['state_name'];
             $obj->region_name = $row1['region_name'];
             $obj->state_token = $row1['state_token'];
@@ -3649,7 +3643,9 @@ WHERE
     function particulare_state_salesrep_latlang($date, $beforemin)
     {
         $startDate = date('Y-m-d 00:00:00', strtotime($date));
+        // echo $startDate;
         $endDate = $date;
+        // echo $endDate;
         $query = "SELECT
             latest_live_location.rep_schedule_token,
             latest_live_location.rep_token,
@@ -4652,6 +4648,8 @@ WHERE
         //     orders1.id
         // DESC";
         $query = "SELECT 
+        p.image,
+        ps.is_scheme,
     ps.scheme_name,
     ps.limit_box,
     ps.free_box ,
@@ -4664,12 +4662,12 @@ WHERE
     CONCAT(DATE(ps.start_date), ' to ', DATE(ps.end_date)) AS Date_Range
 FROM orders o
 INNER JOIN orders__items oi ON oi.order_token = o.token 
-LEFT JOIN products p ON p.token = oi.product_token
-LEFT JOIN products__scheme ps ON ps.product_token = p.`token`
+INNER JOIN products p ON p.token = oi.product_token
+INNER JOIN products__scheme ps ON ps.product_token = p.`token`
 WHERE o.delivery = 'Completed' 
-  AND ps.is_scheme = '1'  
-  AND p.delete_status = '1'  
-  AND oi.delete_status = '1'
+--   AND ps.is_scheme = '1'  
+--   AND p.delete_status = '1'  
+--   AND oi.delete_status = '1'
  $date_fillter
 GROUP BY 
     ps.scheme_name,
@@ -4678,7 +4676,9 @@ GROUP BY
     p.`name`,
     p.`token`,
     ps.start_date,
-    ps.end_date";
+    ps.end_date
+    ORDER BY ps.is_scheme DESC
+    ";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;
@@ -4691,6 +4691,7 @@ GROUP BY
             $schem_obj = new stdClass();
             // $obj->token = $row["token"];
             //$obj->product_token = $row["product_token"];
+            $schem_obj->is_scheme = $row['is_scheme'];
             $schem_obj->product_name = $row["buy_product"];
             $schem_obj->scheme_name = $row["scheme_name"];
             $schem_obj->limit_box = $row["limit_box"];

@@ -15,9 +15,9 @@ $obj = new stdClass;
 date_default_timezone_set('Asia/Kolkata');
 //$beforemin =  strtotime(-30 minutes);
 $beforemin = date('Y-m-d H:i:s',strtotime('-30 minutes'));
- //echo 'beforemin',$beforemin;
+//  echo 'beforemin',$beforemin;
 $date = date('Y-m-d H:i:s',strtotime('now'));
- //echo  $date;
+//  echo  $date;
 // Set default response
 $obj->status_code = 400;
 $obj->header = "Error";

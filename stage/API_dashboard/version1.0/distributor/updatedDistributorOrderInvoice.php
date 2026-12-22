@@ -918,6 +918,8 @@ if ($state == 'Pondicherry') {
             <tr>
                 <td colspan="9" style="border: 1px solid #000; vertical-align: top; padding: 4px;">
                     <b>GST Payable:</b> IGST (18%): Rs ' . number_format($gst_total_amount, 2, '.', '') . ' | <b>GST Payable in Words:</b> (INR) ' . $gstWords . ' Only
+                    <br>
+                    <b> The IGST (5%):</b> for Bath Soaps only.
                 </td>
                 <td colspan="2" style="border: 1px solid #000; font-weight: bold; text-align: left; padding: 4px;">
                     TCS Tax

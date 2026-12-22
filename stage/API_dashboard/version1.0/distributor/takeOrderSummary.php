@@ -55,12 +55,16 @@ $distributor_token = $inputData->distributor_token;
                     $units  = $value->toggle;
                 }
         }
-        if($units=="Box"){
+        if($units!="Box"){
         $amount             =($quantity*$prod_data[2]*$prod_data[3]);
         $box_price     =($quantity*$prod_data[2]*$prod_data[3]);
+        // var_dump('box',$amount,$box_price);
+        // exit;
         }else{
         $amount             =($quantity*$prod_data[2]);
         $box_price        = ($quantity*$prod_data[2]);
+        // var_dump('nos',$amount,$box_price);
+        // exit;
         }
         $obj = new stdClass();
             $obj->product_name      = $name;
@@ -68,7 +72,7 @@ $distributor_token = $inputData->distributor_token;
             $obj->product_total_cost= $prod_data[2];
             $obj->piece_count       = $prod_data[3];
             $obj->box_price         =number_format($box_price, 2, '.', '');
-            if($units=="Box"){
+            if($units!="Box"){
             $obj->quantity          = $quantity."Box";
             }else{
                 $obj->quantity          = $quantity."Nos";

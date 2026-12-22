@@ -299,7 +299,7 @@ class StockOrder
      `products`.`item_code`,
      `products`.`image`,
      `products`.`name`,
-     `products`.`product_for_state`,
+      `products`.`product_for_state`,
      `products`.`piece_count`,
      `products__category`.`name` AS `product_category_name`,
      `products__category`.`token` AS `product_category_token`,
@@ -327,7 +327,7 @@ class StockOrder
             $obj = new stdClass;
             if($state_id == 25013270 or $state_id == 81940285 or $state_id == 28444992){
                 // echo 'check-1';
-                if ($row['product_category_token'] == 10737635) { //================ div token 10737635 - NATURE POWER PAPAYA
+                if ($row['product_category_token'] == 10737635) {
                     $obj->item_code = null;
                     $obj->product_token = null;
                     $obj->product_image = null;
@@ -340,9 +340,6 @@ class StockOrder
                     $obj->scheme_name = null;
                     $obj->limit_box = null;
                 }else{
-                    // echo 'check - 2';
-                    // echo $row['product_category_token'] ;
-                    // echo $row['product_for_state'];
                     // if ($row['product_for_state'] == 'TN') {
                         //  echo 'check - 3';
                     $obj->item_code = $row['item_code'];
@@ -374,8 +371,8 @@ class StockOrder
                     $obj->scheme_name = null;
                     $obj->limit_box = null;
                 }else{
-                    // if ($row['product_for_state'] != 'TN'){
-                            $obj->item_code = $row['item_code'];
+                    //  if ($row['product_for_state'] != 'TN'){
+                    $obj->item_code = $row['item_code'];
                     $obj->product_token = $row['product_token'];
                     $obj->product_image = $row['image'];
                     $obj->product_name = $row['name'];
@@ -385,9 +382,12 @@ class StockOrder
                     $obj->total_cost = $row['total_cost'];
                     $obj->mfs = $row['mfs'] == '' ? '0' : $row['mfs'];
                     $obj->scheme_name = $row['scheme_name'] == null ? '' : $row['scheme_name'];
-                    $obj->limit_box = $row['limit_box']; 
+                    $obj->limit_box = $row['limit_box'];
+                // }
+                }
+                
             }
-            }
+            
             array_push($array, $obj);
         }
         return $array;

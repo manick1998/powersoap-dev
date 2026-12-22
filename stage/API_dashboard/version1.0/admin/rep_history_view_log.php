@@ -1,5 +1,9 @@
 <?php
 // required headers
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
+
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Methods: POST");
@@ -16,6 +20,7 @@ if ($input_data->type == "VisitShopLog") {
     $employee->employee_token = $input_data->employee_token;
         $date = $input_data->date;
         $stmt1 = $employee->getVisitedShopLog($date);
+        // $stmt1 = $employee->getVisitedShopLog_rep($date);
         $checkCount = $stmt1->rowCount();
         if($checkCount > 0){
             $data = $employee->viewVisitedShopLog($stmt1);
@@ -44,6 +49,24 @@ if ($input_data->type == "VisitShopLog") {
          $obj->header = "Error";
          $obj->message = "Not Found Sales Rep Visited Location"; 
      }
+}else if($input_data->type == "just_test"){
+    $employee->employee_token = $input_data->employee_token;
+        $original_date = $input_data->date;
+        $date = date("Y-m-d", strtotime($original_date));
+        // $stmt1 = $employee->getVisitedShopLog($date);
+        $stmt1 = $employee->getVisitedShopLog_rep($date);
+        // $checkCount = $stmt1->rowCount();
+        if($stmt1 > 0){
+            // $data = $employee->viewVisitedShopLog($stmt1);
+            $obj->status_code = 200;
+            $obj->header = "Success";
+            $obj->message = "Sales Rep Daily Log"; 
+            // $obj->data = $data;
+        }else{
+            $obj->status_code = 400;
+            $obj->header = "Error";
+            $obj->message = "Not Available Sales Rep Log"; 
+        }
 }
 echo json_encode($obj);
 ?>

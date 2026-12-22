@@ -46,6 +46,9 @@
         .delete-cls{
             cursor: pointer;
         }
+        .dataTables_filter label {
+            top: 39px;
+        }
     </style>
 </head>
 <body>
@@ -62,9 +65,12 @@
                 <div>
                     <h1 class="header_main">Offer List </h1>
                     <span class="table_count">Total Offer - <span id="total_offer_count"></span></span>
-                    <div class="cred-btn-box">
-                        <button class="primary-btn" data-toggle="modal" >Add Offer</button>
-                        <!-- data-target="#exampleModal" -->
+                    <div class="cred-btn-box" style="display: flex; align-items: center; gap: 10px;">
+                        <button class="primary-btn" data-toggle="modal">Add Offer</button>
+                        <select name="" id="selectState" class="form-control" style="margin: 0;">   
+                        </select>
+                        <select name="" id="selectDivision" class="form-control" style="margin: 0;">
+                        </select>
                     </div>
                 </div>
             </div>
@@ -101,25 +107,25 @@
                             <div class="popup-image-box">
                                 <div class="form-control offer_name_box">
                                     <p for="offer_name" class="input-field offer_name">Offer Name</p>
-                                    <input type="text" class="input-field" id="offer_name" required placeholder="Please Enter Offer Name">
+                                    <input type="text" class="input-field form_reset" id="offer_name" required placeholder="Please Enter Offer Name">
                                 </div>
                                 <div class="form-control offer_division_box">
                                     <p for="offer_division" class="input-field offer_division">Division</p>
-                                    <select class="input-field" id="offer_division">
+                                    <select class="input-field form_reset" id="offer_division">
                                     </select>
                                 </div>
                                 <div class="form-control offer_state">
                                     <p for="offer_state" class="input-field offer_division">State</p>
-                                    <select class="input-field" id="offer_state">
+                                    <select class="input-field form_reset" id="offer_state">
                                     </select>
                                 </div>
                                 <div class="form-control offer_percentage_box">
                                     <p for="offer_percentage" class="input-field offer_percentage">Offer Percentage</p>
-                                    <input type="text" id="offer_percentage" class="input-field floatonly" placeholder="Please Enter offer value" maxlength="4">
+                                    <input type="text" id="offer_percentage" class="input-field floatonly form_reset" placeholder="Please Enter offer value" maxlength="4">
                                 </div> 
                                 <div class="form-control purchase_amount_box">
                                     <p for="purchase_amount" class="input-field purchase_amount">Purchase Amount</p>
-                                    <input type="text" id="purchase_amount" class="input-field floatonly" placeholder="Please Enter minimum purchase amount" maxlength="10">
+                                    <input type="text" id="purchase_amount" class="input-field floatonly form_reset" placeholder="Please Enter minimum purchase amount" maxlength="10">
                                 </div>
                             </div>
                         </div>
@@ -205,6 +211,7 @@
                  html_text+= '<option value="'+data[key].division_token+'">'+data[key].division_name+'</option>';
             }
             $("#offer_division").html(html_text);
+            $("#selectDivision").html(html_text);
         });
     });
     $(document).ready(function () {
@@ -280,7 +287,11 @@
                 $(".se-pre-con").hide();
                 if(data.code=="201"){
                     swal(data.message, {icon: "success",}).then((value) => {
-                       location.reload();
+                    //    location.reload();
+                       table.ajax.reload(null, false);
+                       $('.form_reset').trigger('reset');
+                        $('#exampleModal').modal('hide');
+                        $('#add_offer_button').prop('disabled', false);
                         //  $('#tableContainer').load(location.href + ' #table_data');
                     });
                 }else{
@@ -352,6 +363,7 @@
                                 options += `<option value="${item.state_token}" >${item.state_name}</option>`;
                             });
                         $("#offer_state").html(options); 
+                        $("#selectState").html(options); 
                     }
                 });
             });

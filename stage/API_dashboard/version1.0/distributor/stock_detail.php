@@ -20,6 +20,7 @@ if ($input_data->dashboard_code == $verification_code) {
     $num = $stmt->rowCount();
     $obj = new stdClass;
     if ($num) {
+        
         $data = $stockOrder->viewStockOrderDetail($stmt, $invoicepath);
         $obj->status_code = 200;
         $obj->header = "Success";

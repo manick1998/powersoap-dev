@@ -23,6 +23,7 @@ $orderList->distributor_token = $distributor_token;
         $obj = $stmt->rowCount(); 
     }else if($type == "particular_shop_detail"){
         $orderList->shop_token = $input_data->shop_token;
+        $orderList->shop_mapping_token = $input_data->shop_mapping_token;
         $data = $orderList->individualOutstandingShop();
         $stmt1 = $orderList->individualOutstandingShopDetail();
          $obj1 = $stmt1->rowCount();

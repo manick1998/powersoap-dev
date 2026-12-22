@@ -17,6 +17,7 @@ $tcpf_file = PDF_GENERATOR_PATH;
 $dashboard_link = APP_ROOT_URL;
 
 $link = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+mysqli_query($link, "SET SESSION group_concat_max_len = 1000000");
 mysqli_set_charset($link, "utf8");
 //$distributor_token1 = $_SESSION['distributor_token'];
 
@@ -49,7 +50,6 @@ function token_generate($table_name, $column_name)
     $val = true;
     do {
         $result = mysqli_query($GLOBALS['link'], "SELECT `$column_name` FROM `$table_name` WHERE `$column_name`='$random'");
-        
         $count = mysqli_num_rows($result);
         if ($count == 0) {
             $val = false;
@@ -142,7 +142,7 @@ function email($email_id, $otp)
     // --- Gmail SMTP Settings Updated Here ---
     $mail->setFrom('otppowersoaps@gmail.com', 'PowerSoaps');
     $mail->Username = 'otppowersoaps@gmail.com';
-    $mail->Password = 'hyxftdvmqldkqoxa'; // App Password (Spaces removed)  #Power@12345
+    $mail->Password = 'hyxftdvmqldkqoxa'; // App Password (Spaces removed)
     $mail->Host = 'smtp.gmail.com';
     // ----------------------------------------
     

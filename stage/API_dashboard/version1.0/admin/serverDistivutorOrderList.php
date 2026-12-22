@@ -78,7 +78,7 @@ if($v_id == $verification_code){
     // EXTREME SPEED OPTIMIZATION FOR COUNT QUERY
     // ==========================================
     
-    // 1. Base Count (No unnecessary JOINs, directly counting the orders table)
+    
     if(trim($stateQuery) == "") {
         $countBase = "SELECT COUNT(id) as total FROM `orders` WHERE `order_type`='Distributor Order'";
         $stmtBase = $db->prepare($countBase);
@@ -91,7 +91,7 @@ if($v_id == $verification_code){
         $totalRecords = $stmtBase->fetch(PDO::FETCH_ASSOC)['total'];
     }
 
-    // 2. Filter Count (Only runs JOINs if Search or Date is active)
+
     if(trim($searchQuery) != "" || trim($dateQuery) != ""){
         $countFilter = "SELECT COUNT(`orders`.`id`) as total 
                         FROM `orders` 

@@ -6,6 +6,7 @@ include_once '../config/database.php';
 $database = new Database();
 $db = $database->getConnection();
 $indiaDate     = date("Y-m-d");
+mysqli_query($link, "SET SESSION group_concat_max_len = 100000000");
 if ($inputData->dashboard_code == $verification_code) {
     include_once '../objects/order.php';
     $order = new Order($db);
@@ -49,9 +50,7 @@ if ($inputData->dashboard_code == $verification_code) {
         if ($checkCount == 0) {
             $obj->data_item = [];
         } else {
-           
             $obj->data_item = $order->readSingleOrderItemDetail($stmt);
-            
         }
         $divisions = $order->getDivisionByDistributor();
         $numCount = $divisions->rowCount();
