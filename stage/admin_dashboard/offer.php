@@ -66,11 +66,12 @@
                     <h1 class="header_main">Offer List </h1>
                     <span class="table_count">Total Offer - <span id="total_offer_count"></span></span>
                     <div class="cred-btn-box" style="display: flex; align-items: center; gap: 10px;">
-                        <button class="primary-btn" data-toggle="modal">Add Offer</button>
+                        <button class="primary-btn" id="addOfferBtn" data-toggle="modal">Add Offer</button>
                         <select name="" id="selectState" class="form-control" style="margin: 0;">   
                         </select>
                         <select name="" id="selectDivision" class="form-control" style="margin: 0;">
                         </select>
+                        <button class="primary-btn" id="stateGoBtn" onclick="filterStateWise();">GO</button>
                     </div>
                 </div>
             </div>
@@ -161,13 +162,15 @@
 <script>
     var verfication_code = "<?php echo $verification_code; ?>";
     var api_path = "<?php echo $api_path; ?>";
-    var admin_state_id = "<?php echo $cookie_admin_state; ?>";
+    // var admin_state_id = "<?php echo $cookie_admin_state; ?>";
+    var admin_state_id = "0";
+    
     var add_off = 'Edit Offer';
     var edit_data ;
     var offer_token ; 
     
     var table;
-   $(document).on('click','.primary-btn',function(){
+   $(document).on('click','#addOfferBtn',function(){
         $("#offer_name").val('');
         $("#offer_state").val('');
         $("#offer_division").val('');
@@ -178,7 +181,10 @@
         $('#exampleModal').modal('show');
    })
     $(document).ready(function () {
-        console.log("jjjjjjjj",admin_state_id);
+        
+        // console.log("jjjjjjjj",admin_state_id);
+        data_fetch();
+        $(".se-pre-con").hide();
         var datas = {
             dashboard_code: verfication_code,
             type: "count_check"
@@ -204,7 +210,7 @@
             url : api_path+"/admin/singleDivisionDetails.php",
             data: json_data,
         }).done(function(datas) {
-            console.log("hello",datas);
+            // console.log("hello",datas);
             var data = datas.data;
             var html_text = '<option value="">Select Division</option>';                
             for (var key in data) {
@@ -214,38 +220,48 @@
             $("#selectDivision").html(html_text);
         });
     });
-    $(document).ready(function () {
-        $(".se-pre-con").hide();
-        table = $('#table_data').DataTable({
-            'processing': true,
-            'serverSide': true,
-            'serverMethod': 'post',
-            "aoColumnDefs": [
-                { "bSortable": false, "aTargets": [ 6 ] }, 
-            ],
-            'ajax': {'url':api_path+"/admin/serverOfferList.php?v_id="+verfication_code+"&&state_id="+admin_state_id},
-            "order": [[0, "DESC" ]],
-            'columns': [
-                { data: 'token' },
-                { data: 'name' },
-                {data: 'state_name'},
-                { data: 'division' },
-                { data: 'offer' },
-                { data: 'amount' },
-                { data: 'date' },
-                { data: 'edit' },
-                { data: 'action' }
-            ],
-            // dom: 'Bfrltip',
-            pageLength: <?php echo $page_length; ?>,
-            lengthMenu: [10,25,100,500,1000,5000,10000,100000],
-            language: {
-                search: '<img src="assets/svg/Search_icon.svg">', searchPlaceholder: "Search"
-            }
-        });
-        table.column(0).visible(false);
+    
+        function data_fetch(){
+            // console.log('admin_state_id',admin_state_id);
+            $(".se-pre-con").hide();
+                table = $('#table_data').DataTable({
+                'processing': true,
+                'serverSide': true,
+                'serverMethod': 'post',
+                "aoColumnDefs": [
+                    { "bSortable": false, "aTargets": [ 6 ] }, 
+                ],
+                'ajax': {'url':api_path+"/admin/serverOfferList.php?v_id="+verfication_code+"&&state_id="+admin_state_id+"&&division_token="+$("#selectDivision :selected").val()},
+                "order": [[0, "DESC" ]],
+                'columns': [
+                    { data: 'token' },
+                    { data: 'name' },
+                    {data: 'state_name'},
+                    { data: 'division' },
+                    { data: 'offer' },
+                    { data: 'amount' },
+                    { data: 'date' },
+                    { data: 'edit' },
+                    { data: 'action' }
+                ],
+                // dom: 'Bfrltip',
+                pageLength: <?php echo $page_length; ?>,
+                lengthMenu: [10,25,100,500,1000,5000,10000,100000],
+                language: {
+                    search: '<img src="assets/svg/Search_icon.svg">', searchPlaceholder: "Search"
+                }
+            });
+            table.column(0).visible(false);
+        }
+        
         //$('.dataTables_length').css("display","none");
-    });
+    
+    function filterStateWise() {
+          admin_state_id = $("#selectState :selected").val();
+          table.clear();
+          table.destroy();
+          data_fetch();      
+    }
     function add_offer(){
         
         var offer_name      = $("#offer_name").val();
@@ -275,8 +291,8 @@
                 'admin_token':gl_admin_token
             }
             var json_data = JSON.stringify(datas);
-            console.log('offer_token',offer_token);
-            console.log(json_data);
+            // console.log('offer_token',offer_token);
+            // console.log(json_data);
             // return;
             $.ajax({
                 type: "POST",
@@ -348,7 +364,7 @@
                     'state_id':admin_state_id     
                 }
                 var json_data = JSON.stringify(datas);
-                console.log(json_data);
+                // console.log(json_data);
                 
                 $.ajax({
                     type: "POST",
@@ -356,7 +372,7 @@
                     dataType: "json",
                     data: json_data,
                     success: function(response) {
-                        console.log("haii",response);
+                        // console.log("haii",response);
                         let options = "";
                                 options += `<option value="" >Select State</option>`;
                             response.forEach(function(item, index) {
@@ -371,7 +387,7 @@
     $('#table_data tbody').on( 'click', '.edite-off', function () {
 
                 var token           = $(this).data('off_token');
-                console.log('test',offer_token);
+                // console.log('test',offer_token);
                 var name            = $(this).data('off_name');
                 var stateName       = $(this).data('off_state_id');
                 var division        = $(this).data('off_division_token');

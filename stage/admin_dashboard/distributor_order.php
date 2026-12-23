@@ -265,16 +265,16 @@ if ($cookie_admin_name == "") {
             padding-top: 20px;
         }
         /* .custom-ajax-tooltip {
-            text-transform: capitalize;
-            background: #6c757d;
-            color: #fff;
-            padding: 10px 12px;
-            border-radius: 5px;
-            font-size: 13px;
-            line-height: 1.6;
-            max-width: 300px;
-            overflow-wrap: anywhere;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            text-transform: 'capitalize';
+            background: '#6c757d';
+            color: '#fff';
+            padding: '10px 12px';
+            border-radius: '5px';
+            font-size: '13px';
+            line-height: '1.6';
+            max-width: '300px';
+            overflow-wrap: 'anywhere';
+            box-shadow: '0 2px 8px rgba(0, 0, 0, 0.2)';
         } */
     </style>
 
@@ -614,7 +614,7 @@ if ($cookie_admin_name == "") {
                         {
                             data: 'order_token',
                             render: function(data) {
-                                return '<a href="javascript:void(0)" class="add_red" onclick="deleteOrder(\'' + data + '\')">Delete</a>';
+                                return '<a href="javascript:void(0)" style="color:red" class="add_red" onclick="deleteOrder(\'' + data + '\')">Delete</a>';
                             }
                         },
                         
@@ -640,7 +640,7 @@ if ($cookie_admin_name == "") {
                 $(".se-pre-con").fadeOut();
             }
 
-           $(document).on('click', '.hover_data', function() {
+            $(document).on('click', '.hover_data', function() {
                 var element = $(this);
                 var emp_token = element.data('hover_emp_token');
 
@@ -688,19 +688,19 @@ if ($cookie_admin_name == "") {
                         var offset = element.offset();
 
                         // Position and display tooltip
-                       tooltip.css({
-                        // 'text-transform': 'capitalize',
-                        // 'background': '#6c757d',
-                        // 'color': '#fff',
-                        // 'padding': '10px 12px',
-                        // 'border-radius': '5px',
-                        // 'font-size': '13px',
-                        // 'line-height': '1.6',
-                        // 'max-width': '300px',
-                        // 'overflow-wrap': 'anywhere',
-                        // 'box-shadow': '0 2px 8px rgba(0, 0, 0, 0.2)'
-
-                        color:'#fff',
+                        tooltip.css({
+                            // color:'#fff',
+                            // position: 'absolute',
+                            // top: offset.top + element.outerHeight() + 5 + 'px',
+                            // left: offset.left + 'px',
+                            // display: 'none',
+                            // zIndex: 9999,
+                            // background: '#6c757d',
+                            // border: '1px solid #ccc',
+                            // padding: '10px',
+                            // borderRadius: '5px',
+                            // boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
+                            color:'#fff',
                             'text-transform': 'capitalize',
                             color:'#fff',
                             'font-size': '13px',
@@ -715,7 +715,8 @@ if ($cookie_admin_name == "") {
                             borderRadius: '5px',
                             'max-width': '300px',
                             boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
-                    }).fadeIn(150);
+                            
+                        }).fadeIn(150);
                     }
                 }).fail(function() {
                     $('.custom-ajax-tooltip').remove();
@@ -723,13 +724,13 @@ if ($cookie_admin_name == "") {
                 });
             });
 
-// Hide tooltip when clicking outside
             $(document).on('click', function(e) {
                 if (!$(e.target).closest('.hover_data, .custom-ajax-tooltip').length) {
                     $('.custom-ajax-tooltip').remove();
                 }
             });
-            
+
+
             function date_filter() {
                 var from_date = $("#fromDate").val();
                 var to_date = $("#toDate").val();
@@ -944,7 +945,7 @@ if ($cookie_admin_name == "") {
                             html_text += '<tr>';
                         }
                         html_text += '<td>' + slno1 + '</td>';
-                        html_text += `<td>${item_data[key].pro_image ? `<img style="height: 50px; width: 50px; cursor:pointer" class="zoom-img" src="${item_data[key].pro_image}" alt="">` : '-'}</td>`;
+                        html_text += `<td>${item_data[key].pro_image ? `<img style="height: 50px; width: 50px;" class="zoom-img" src="${item_data[key].pro_image}" alt="">` : '-'}</td>`;
                         html_text += '<td>' + item_data[key].item_name + '</td>';
 
                         //console.log(order_data[0].delivery_value);
@@ -1063,8 +1064,7 @@ if ($cookie_admin_name == "") {
                 });
 
             function back_view_order() {
-                $('#table_data').DataTable().draw();
-                // location.reload(); 
+                //location.reload(); 
                 $('#toggle1').hide();
                 $('#toggle').show();
             }

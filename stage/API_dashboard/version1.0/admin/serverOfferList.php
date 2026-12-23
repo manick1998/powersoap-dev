@@ -1,5 +1,10 @@
 <?php
 ## Read value
+
+// ini_set('display_errors', 1);
+// ini_set('display_startup_errors', 1);
+// error_reporting(E_ALL);
+
 $draw        = $_POST['draw'];
 $rowStart    = $_POST['start'];
 $rowperpage  = $_POST['length']; // Rows display per page
@@ -19,8 +24,10 @@ if($_GET['v_id'] == $verification_code){
     $offers = new Offers($db);
     //state
     $stateId = $_GET['state_id'];
+    $divisionToken = $_GET['division_token'];
     if($stateId != '0'){
-        $stateQuery = " AND `admin_offers`.`state_id` IN ('".$stateId."')";
+        // $stateQuery = " AND `admin_offers`.`state_id` IN ('".$stateId."')";
+        $stateQuery = "AND (`admin_offers`.`state_id` IN ('".$stateId."') OR '".$stateId."' IN ('', '0')) AND (`admin_offers`.`division_token` = '".$divisionToken."' OR '".$divisionToken."' IN ('', '0'))";
     }else{
         $stateQuery = " ";
     }

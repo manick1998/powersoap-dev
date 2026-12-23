@@ -1,6 +1,7 @@
 <?php
 include "config.php";
 include "$api_path/config/core.php";
+
 if ($cookie_admin_name == "") {
     header("Location:login.php");
 } else {

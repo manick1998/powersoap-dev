@@ -1,6 +1,7 @@
 <?php
 include "config.php";
 include "$api_path/config/core_distributor.php";
+ 
 session_start();
 if (!$_SESSION['distributor_token'] || $_SESSION["verification_code"] != $verification_code){   
     header("Location:login.php");

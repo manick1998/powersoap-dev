@@ -24,7 +24,7 @@ include "$api_path/config/core_distributor.php";
         .mail_img {
             width: 24px;
             position: absolute;
-            top: 12px;
+            top: 15px;
             left: 10px;
             z-index: 99;
         }
